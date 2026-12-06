@@ -123,7 +123,7 @@ function processRow_(sheet, row, isResend) {
     let memberId = String(values[col(CONFIG.COL_MEMBER_ID) - 1] || '').trim();
     if (memberId && !isResend) return; // already issued & mailed — never double-send
 
-    const name = findValue_(headers, values, CONFIG.NAME_HEADER, CONFIG.NAME_HEADER_EXCLUDE);
+    const name = findName_(headers, values);
     const email = findValue_(headers, values, CONFIG.EMAIL_HEADER);
     if (!name || !email) {
       sheet.getRange(row, col(CONFIG.COL_STATUS)).setValue('오류: 이름 또는 이메일 열을 찾지 못했어요');
@@ -235,6 +235,21 @@ function getSheet_() {
 
 function getHeaders_(sheet) {
   return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map((h) => String(h).trim());
+}
+
+/**
+ * Applicant's full name. The form asks "First Name" + "Last Name" (English) — those are
+ * joined as "First Last"; a Korean 성 + 이름 pair is joined without a space (홍길동). Falls
+ * back to a single name question (Name / Full name / 성명 / 이름).
+ */
+function findName_(headers, values) {
+  const first = findValue_(headers, values, /first\s*name|given\s*name/i);
+  const last = findValue_(headers, values, /last\s*name|family\s*name|surname/i);
+  if (first || last) return [first, last].filter(Boolean).join(' ');
+  const surnameKo = findValue_(headers, values, /^\s*성\s*(\(|$)/);
+  const givenKo = findValue_(headers, values, /^\s*이름\s*(\(|$)/);
+  if (surnameKo && givenKo) return surnameKo + givenKo;
+  return findValue_(headers, values, CONFIG.NAME_HEADER, CONFIG.NAME_HEADER_EXCLUDE);
 }
 
 /** First non-empty cell whose header matches `re` (and not `exclude`). */
