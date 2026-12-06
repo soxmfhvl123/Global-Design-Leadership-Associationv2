@@ -60,7 +60,7 @@
 
   /* ─── globals.css reset ─── */
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
+  html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
   * { -webkit-font-smoothing: antialiased; }
   a { text-decoration: none; }
   img { display: block; }
@@ -531,7 +531,7 @@
     .logo-contain-2 { max-width: 100%; }
     .footer-text { flex-direction: column; gap: 30px; max-width: 100%; width: 100%; }
     .office-contain, .social-contain, .office-contain-2 { width: 100%; }
-    .text-wrapper-18, .text-wrapper-19 { font-size: 16px; letter-spacing: -0.5px; line-height: 150%; }
+    .text-wrapper-18, .text-wrapper-19 { font-size: 20px; letter-spacing: -1px; line-height: 20px; }
   }
 
   @media (max-width: 420px) {
@@ -539,7 +539,41 @@
     .nav-header-2 { padding: 0 24px; }
     .mobile-nav { padding: 24px 24px 32px; }
   }
-</style>
+
+    /* ═══ FORUM DROPDOWN CSS START ═══ */
+    .nav-has-dropdown { position: relative; }
+    /* Style-2 pages (.nav-links-wrap: about.html, team pages) have no per-item wrapper —
+       every other nav item is a bare <a>, which flexbox "blockifies" as a direct flex
+       child under the wrap's align-items:flex-end. The Forum <a> is one level deeper
+       (inside this div), so without this it stays a plain inline element and its line
+       box doesn't line up with its siblings' — this restores the same flex/blockify
+       behavior for just this one wrapped item so "Forum" sits on the same baseline. */
+    .nav-links-wrap .nav-has-dropdown { display: inline-flex; align-items: flex-end; }
+    .forum-dropdown { display: none; flex-direction: column; gap: 12px; position: absolute; top: 100%; left: 0; margin-top: 0; background: #fff; border: 1px solid #000; padding: 16px 24px 20px; min-width: 220px; z-index: 250; }
+    .nav-has-dropdown:hover .forum-dropdown, .nav-has-dropdown:focus-within .forum-dropdown { display: flex; }
+    .forum-dropdown-item { font-family: "Instrument Sans", Helvetica; font-weight: 400; font-size: 16px; letter-spacing: -0.48px; color: #000; white-space: nowrap; text-decoration: none; }
+    a.forum-dropdown-item:hover { opacity: 0.6; }
+    .forum-dropdown-item.is-tbd { color: rgba(118,118,118,1); }
+    .mobile-forum summary { font-family: "Instrument Sans", Helvetica; font-size: 24px; font-weight: 400; color: #000; letter-spacing: -1.2px; line-height: 1; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.12); cursor: pointer; list-style: none; }
+    .mobile-forum summary::-webkit-details-marker { display: none; }
+    .mobile-forum-list { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 16px 12px; }
+    .mobile-forum-list .forum-dropdown-item { font-size: 18px; }
+    /* ═══ FORUM DROPDOWN CSS END ═══ */
+
+  
+    /* ═══ FOOTER MEMBERSHIP CSS START ═══ */
+    .membership-contain { display: flex; flex-direction: column; width: auto; min-width: 260px; align-items: flex-start; gap: 62px; position: relative; }
+    .membership-contain a { color: inherit; }
+    @media (min-width: 769px) {
+      .footer-content { max-width: none; }
+      .footer-text { width: auto; max-width: none; flex: 0 1 auto; justify-content: flex-start; gap: 60px; }
+    }
+    @media (max-width: 768px) {
+      .membership-contain { width: 100%; gap: 30px; }
+    }
+    /* ═══ FOOTER MEMBERSHIP CSS END ═══ */
+
+  </style>
 </head>
 <body>
 
@@ -556,9 +590,17 @@
     </div>
     <nav class="links-contain" aria-label="Primary">
       <div class="text-links">
-        <div class="link-wrapper"><a class="link-2" href="about.html">About</a></div>
-        <div class="link-wrapper"><a class="link-2" href="articles.html">Article</a></div>
-        <div class="link-wrapper"><a class="link-2" href="index.html#contact">Contact</a></div>
+        <div class="link-wrapper"><a class="link-2" href="manifesto.html">Manifesto</a></div>
+        <div class="link-wrapper nav-has-dropdown">
+          <a class="link-2" href="#" aria-haspopup="true">Forum</a>
+          <div class="forum-dropdown">
+            <a class="forum-dropdown-item" href="http://whyglobalforum.com/2025/" target="_blank" rel="noopener">Why2025 <span aria-hidden="true">↗</span></a>
+      <a class="forum-dropdown-item" href="http://whyglobalforum.com/" target="_blank" rel="noopener">Why2027 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="link-wrapper"><a class="link-2" href="works.html">Works</a></div>
+        <div class="link-wrapper"><a class="link-2" href="join.html">Join</a></div>
+        <div class="link-wrapper"><a class="link-2" href="https://www.clabresearchcenter.com/" target="_blank" rel="noopener">Research Lab <span aria-hidden="true">↗</span></a></div>
       </div>
     </nav>
     <button class="hamburger-btn" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -567,9 +609,15 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="about.html" onclick="closeMobileNav()">About</a>
-    <a href="articles.html" onclick="closeMobileNav()">Article</a>
-    <a href="index.html#contact" onclick="closeMobileNav()">Contact</a>
+    <a href="manifesto.html" onclick="closeMobileNav()">Manifesto</a>
+    <details class="mobile-forum">
+      <summary>Forum</summary>
+      <div class="mobile-forum-list"><a class="forum-dropdown-item" href="http://whyglobalforum.com/2025/" target="_blank" rel="noopener">Why2025 <span aria-hidden="true">↗</span></a>
+      <a class="forum-dropdown-item" href="http://whyglobalforum.com/" target="_blank" rel="noopener">Why2027 <span aria-hidden="true">↗</span></a></div>
+    </details>
+    <a href="works.html" onclick="closeMobileNav()">Works</a>
+    <a href="join.html" onclick="closeMobileNav()">Join</a>
+    <a href="https://www.clabresearchcenter.com/" target="_blank" rel="noopener" onclick="closeMobileNav()">Research Lab <span aria-hidden="true">↗</span></a>
   </nav>
 
   <div class="nav-spacer"></div>
@@ -682,16 +730,14 @@
   <footer class="footer-section" id="contact">
     <div class="footer-content">
       <div class="logo-contain-2">
-        <img class="image-2" src="assets/logo/image_5654.png" alt="Association mark" decoding="async" loading="lazy"/>
-        <img class="clab-logo-black" src="assets/logo/CLAB_LOGO_BLACK_1.png" alt="CLAB logo" decoding="async" loading="lazy"/>
-        <img class="image-2" src="assets/logo/image_2.png" alt="IDAS" decoding="async" loading="lazy"/>
-        <img class="logo" src="assets/logo/Logo.png" alt="Hongik University" decoding="async" loading="lazy"/>
+        <img class="logo" src="assets/logo/Hongik_University.svg.webp" alt="Hongik University" decoding="async" loading="lazy"/>
+        <img class="image-2" src="assets/logo/Idas_logo.png" alt="IDAS" decoding="async" loading="lazy"/>
       </div>
       <div class="footer-text">
         <div class="office-contain">
           <div class="office-contain-2">
-            <div class="text-wrapper-18">Clab Research Center</div>
-            <p class="text-wrapper-19">94, Wausan-ro, Mapo-gu, Seoul 04066, Republic of Korea</p>
+            <a class="text-wrapper-18" href="https://idas.hongik.ac.kr/idas/0301.do?mode=view&articleNo=130915&article.offset=0&articleLimit=10&noCat=" target="_blank" rel="noopener">International Design School for Advanced Studies (IDAS)</a>
+            <p class="text-wrapper-19">101 Dongmak-ro #208,<br/>Mapo-gu, Seoul,<br/>South Korea</p>
           </div>
           <div class="contact-contain">
             <div class="text-wrapper-18">CONTACT</div>
@@ -704,8 +750,21 @@
           <div class="text-wrapper-18">SOCIAL</div>
           <div class="div-2">
             <a href="https://www.instagram.com/clab_leadership_and_branding/" target="_blank" rel="noopener"><div class="text-wrapper-18">Instagram</div></a>
-            <a href="#"><div class="text-wrapper-19">Behance</div></a>
-            <div class="text-wrapper-19">LinkedIn</div>
+            <a href="https://www.linkedin.com/in/professorcathylee/" target="_blank" rel="noopener"><div class="text-wrapper-19">LinkedIn</div></a>
+          </div>
+        </div>
+        <div class="membership-contain">
+          <div class="contact-contain">
+            <div class="text-wrapper-18">MEMBERSHIP DUES</div>
+            <div class="div-2">
+              <p class="text-wrapper-18">국민은행<br/>Account No. 054901-04-269621<br/>Holder: 글로벌디자인리더십 협회</p>
+            </div>
+          </div>
+          <div class="contact-contain">
+            <div class="text-wrapper-18">SECRETARY GENERAL</div>
+            <div class="div-2">
+              <p class="text-wrapper-18"><a href="mailto:membership@globaldesignleadership.org">membership@globaldesignleadership.org</a></p>
+            </div>
           </div>
         </div>
       </div>

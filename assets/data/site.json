@@ -67,5 +67,12 @@
       }
     ]
   },
-  "joinUrl": ""
+  "joinUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd6fBOkVDB0TIX2hr7_j-VeQGoUtsyKD0SNlfeR2_jZLgiwow/viewform",
+  "membership": {
+    "bankName": "국민은행",
+    "bankAccount": "054901-04-269621",
+    "bankHolder": "글로벌디자인리더십 협회",
+    "secretaryName": "",
+    "email": "membership@globaldesignleadership.org"
+  }
 }

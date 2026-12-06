@@ -1315,28 +1315,7 @@
   
     .marquee-ph { background: #d8d8d8; }
     .marquee-item.blurred { filter: blur(18px); transform: scale(1.08); }
-/* ═══ FORUM DROPDOWN CSS START ═══ */
-    .nav-has-dropdown { position: relative; }
-    /* Style-2 pages (.nav-links-wrap: about.html, team pages) have no per-item wrapper —
-       every other nav item is a bare <a>, which flexbox "blockifies" as a direct flex
-       child under the wrap's align-items:flex-end. The Forum <a> is one level deeper
-       (inside this div), so without this it stays a plain inline element and its line
-       box doesn't line up with its siblings' — this restores the same flex/blockify
-       behavior for just this one wrapped item so "Forum" sits on the same baseline. */
-    .nav-links-wrap .nav-has-dropdown { display: inline-flex; align-items: flex-end; }
-    .forum-dropdown { display: none; flex-direction: column; gap: 12px; position: absolute; top: 100%; left: 0; margin-top: 0; background: #fff; border: 1px solid #000; padding: 16px 24px 20px; min-width: 220px; z-index: 250; }
-    .nav-has-dropdown:hover .forum-dropdown, .nav-has-dropdown:focus-within .forum-dropdown { display: flex; }
-    .forum-dropdown-item { font-family: "Instrument Sans", Helvetica; font-weight: 400; font-size: 16px; letter-spacing: -0.48px; color: #000; white-space: nowrap; text-decoration: none; }
-    a.forum-dropdown-item:hover { opacity: 0.6; }
-    .forum-dropdown-item.is-tbd { color: rgba(118,118,118,1); }
-    .mobile-forum summary { font-family: "Instrument Sans", Helvetica; font-size: 24px; font-weight: 400; color: #000; letter-spacing: -1.2px; line-height: 1; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.12); cursor: pointer; list-style: none; }
-    .mobile-forum summary::-webkit-details-marker { display: none; }
-    .mobile-forum-list { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 16px 12px; }
-    .mobile-forum-list .forum-dropdown-item { font-size: 18px; }
-    /* ═══ FORUM DROPDOWN CSS END ═══ */
-
-  
-    /* ═══ HERO SLIDESHOW CSS START ═══ */
+/* ═══ HERO SLIDESHOW CSS START ═══ */
     .hero-slideshow { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; }
     .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
     .hero-slide.active { opacity: 1; }
@@ -1417,6 +1396,39 @@
     }
     /* ═══ INTRO FEATURES CSS END ═══ */
 
+    /* ═══ FORUM DROPDOWN CSS START ═══ */
+    .nav-has-dropdown { position: relative; }
+    /* Style-2 pages (.nav-links-wrap: about.html, team pages) have no per-item wrapper —
+       every other nav item is a bare <a>, which flexbox "blockifies" as a direct flex
+       child under the wrap's align-items:flex-end. The Forum <a> is one level deeper
+       (inside this div), so without this it stays a plain inline element and its line
+       box doesn't line up with its siblings' — this restores the same flex/blockify
+       behavior for just this one wrapped item so "Forum" sits on the same baseline. */
+    .nav-links-wrap .nav-has-dropdown { display: inline-flex; align-items: flex-end; }
+    .forum-dropdown { display: none; flex-direction: column; gap: 12px; position: absolute; top: 100%; left: 0; margin-top: 0; background: #fff; border: 1px solid #000; padding: 16px 24px 20px; min-width: 220px; z-index: 250; }
+    .nav-has-dropdown:hover .forum-dropdown, .nav-has-dropdown:focus-within .forum-dropdown { display: flex; }
+    .forum-dropdown-item { font-family: "Instrument Sans", Helvetica; font-weight: 400; font-size: 16px; letter-spacing: -0.48px; color: #000; white-space: nowrap; text-decoration: none; }
+    a.forum-dropdown-item:hover { opacity: 0.6; }
+    .forum-dropdown-item.is-tbd { color: rgba(118,118,118,1); }
+    .mobile-forum summary { font-family: "Instrument Sans", Helvetica; font-size: 24px; font-weight: 400; color: #000; letter-spacing: -1.2px; line-height: 1; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.12); cursor: pointer; list-style: none; }
+    .mobile-forum summary::-webkit-details-marker { display: none; }
+    .mobile-forum-list { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 16px 12px; }
+    .mobile-forum-list .forum-dropdown-item { font-size: 18px; }
+    /* ═══ FORUM DROPDOWN CSS END ═══ */
+
+  
+    /* ═══ FOOTER MEMBERSHIP CSS START ═══ */
+    .membership-contain { display: flex; flex-direction: column; width: auto; min-width: 260px; align-items: flex-start; gap: 62px; position: relative; }
+    .membership-contain a { color: inherit; }
+    @media (min-width: 769px) {
+      .footer-content { max-width: none; }
+      .footer-text { width: auto; max-width: none; flex: 0 1 auto; justify-content: flex-start; gap: 60px; }
+    }
+    @media (max-width: 768px) {
+      .membership-contain { width: 100%; gap: 30px; }
+    }
+    /* ═══ FOOTER MEMBERSHIP CSS END ═══ */
+
   </style>
 </head>
 <body>
@@ -1443,7 +1455,7 @@
           </div>
         </div>
         <div class="link-wrapper"><a class="link-2" href="works.html">Works</a></div>
-        <div class="link-wrapper"><a class="link-2" href="#">Join</a></div>
+        <div class="link-wrapper"><a class="link-2" href="join.html">Join</a></div>
         <div class="link-wrapper"><a class="link-2" href="https://www.clabresearchcenter.com/" target="_blank" rel="noopener">Research Lab <span aria-hidden="true">↗</span></a></div>
       </div>
     </nav>
@@ -1462,7 +1474,7 @@
       <a class="forum-dropdown-item" href="http://whyglobalforum.com/" target="_blank" rel="noopener">Why2027 <span aria-hidden="true">↗</span></a></div>
     </details>
     <a href="works.html" onclick="closeMobileNav()">Works</a>
-    <a href="#" onclick="closeMobileNav()">Join</a>
+    <a href="join.html" onclick="closeMobileNav()">Join</a>
     <a href="https://www.clabresearchcenter.com/" target="_blank" rel="noopener" onclick="closeMobileNav()">Research Lab <span aria-hidden="true">↗</span></a>
   </nav>
 
@@ -1755,6 +1767,20 @@ FRAME 2026 at Nurimaru APEC House in Busan.</p>
           <div class="div-2">
             <a href="https://www.instagram.com/clab_leadership_and_branding/" target="_blank" rel="noopener"><div class="text-wrapper-18">Instagram</div></a>
             <a href="https://www.linkedin.com/in/professorcathylee/" target="_blank" rel="noopener"><div class="text-wrapper-19">LinkedIn</div></a>
+          </div>
+        </div>
+        <div class="membership-contain">
+          <div class="contact-contain">
+            <div class="text-wrapper-18">MEMBERSHIP DUES</div>
+            <div class="div-2">
+              <p class="text-wrapper-18">국민은행<br/>Account No. 054901-04-269621<br/>Holder: 글로벌디자인리더십 협회</p>
+            </div>
+          </div>
+          <div class="contact-contain">
+            <div class="text-wrapper-18">SECRETARY GENERAL</div>
+            <div class="div-2">
+              <p class="text-wrapper-18"><a href="mailto:membership@globaldesignleadership.org">membership@globaldesignleadership.org</a></p>
+            </div>
           </div>
         </div>
       </div>
