@@ -37,7 +37,9 @@ const CONFIG = {
   // non-empty match in the row wins.
   NAME_HEADER: /(^|\b)(full\s*)?name\b|성명|이름/i,
   NAME_HEADER_EXCLUDE: /company|organi[sz]ation|school|소속|회사|기관|학교/i,
-  EMAIL_HEADER: /e-?mail|이메일/i,
+  // Only headers that START with Email/이메일 ("Email Address", "이메일 주소") — consent
+  // questions mention "name, email…" in their text and must not be picked up.
+  EMAIL_HEADER: /^\s*(e-?mail|이메일)/i,
   TIMEZONE: 'Asia/Seoul',
 };
 
@@ -144,7 +146,7 @@ function processRow_(sheet, row, isResend) {
     if (memberId && !isResend) return; // already issued & mailed — never double-send
 
     const name = findName_(headers, values);
-    const email = findValue_(headers, values, CONFIG.EMAIL_HEADER);
+    const email = findEmail_(headers, values);
     if (!name || !email) {
       sheet.getRange(row, col(CONFIG.COL_STATUS)).setValue('오류: 이름 또는 이메일 열을 찾지 못했어요');
       return;
@@ -294,6 +296,16 @@ function findName_(headers, values) {
   const givenKo = findValue_(headers, values, /^\s*이름\s*(\(|$)/);
   if (surnameKo && givenKo) return surnameKo + givenKo;
   return findValue_(headers, values, CONFIG.NAME_HEADER, CONFIG.NAME_HEADER_EXCLUDE);
+}
+
+/** Applicant's email: first cell under an Email/이메일 header that actually looks like one. */
+function findEmail_(headers, values) {
+  for (let i = 0; i < headers.length; i++) {
+    if (!CONFIG.EMAIL_HEADER.test(headers[i])) continue;
+    const v = String(values[i] || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return v;
+  }
+  return '';
 }
 
 /** First non-empty cell whose header matches `re` (and not `exclude`). */
