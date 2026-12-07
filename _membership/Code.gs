@@ -73,10 +73,9 @@ function setup() {
   if (!exists) ScriptApp.newTrigger('onConfirmEdit').forSpreadsheet(ssId).onEdit().create();
 
   checkTemplate_();
-  SpreadsheetApp.getUi().alert('설정 완료',
+  notify_('설정 완료',
     '입금이 확인되면 그 행의 "' + CONFIG.COL_CONFIRM + '" 체크박스를 누르세요.\n' +
-    'Member ID 발급 · 회원증 생성 · 환영 메일 발송이 자동으로 진행돼요.',
-    SpreadsheetApp.getUi().ButtonSet.OK);
+    'Member ID 발급 · 회원증 생성 · 환영 메일 발송이 자동으로 진행돼요.');
 }
 
 /* ─────────────────────────── trigger ─────────────────────────── */
@@ -98,7 +97,7 @@ function onConfirmEdit(e) {
 function resendSelectedRow() {
   const sheet = getSheet_();
   const row = sheet.getActiveRange().getRow();
-  if (row < 2) return SpreadsheetApp.getUi().alert('회원 행을 하나 선택한 뒤 다시 실행해 주세요.');
+  if (row < 2) return notify_('행 선택 필요', '회원 행을 하나 선택한 뒤 다시 실행해 주세요.');
   processRow_(sheet, row, true);
 }
 
@@ -107,7 +106,7 @@ function sendPreviewToMe() {
   const me = Session.getActiveUser().getEmail();
   const card = makeCardPng_('Cathy Lee', '2026-0001', 'December 6, 2027');
   sendWelcomeMail_(me, 'Cathy Lee', '2026-0001', 'December 6, 2027', card);
-  SpreadsheetApp.getUi().alert('미리보기 메일을 ' + me + ' 로 보냈어요.');
+  notify_('미리보기 발송', '미리보기 메일을 ' + me + ' 로 보냈어요.');
 }
 
 /* ─────────────────────────── core ─────────────────────────── */
@@ -227,6 +226,18 @@ function sendWelcomeMail_(to, name, memberId, validUntil, cardBlob) {
 }
 
 /* ─────────────────────────── helpers ─────────────────────────── */
+
+/**
+ * Pop-up in the Sheet when run from the "GDLA 회원" menu; when run from the Apps Script
+ * editor (▷ 실행) there is no Sheet UI, so the message goes to the 실행 로그 instead.
+ */
+function notify_(title, message) {
+  try {
+    SpreadsheetApp.getUi().alert(title, message, SpreadsheetApp.getUi().ButtonSet.OK);
+  } catch (e) {
+    Logger.log(title + ' — ' + message);
+  }
+}
 
 function getSheet_() {
   const ss = SpreadsheetApp.getActive();
