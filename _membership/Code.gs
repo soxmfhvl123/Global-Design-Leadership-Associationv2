@@ -101,6 +101,27 @@ function resendSelectedRow() {
   processRow_(sheet, row, true);
 }
 
+/**
+ * Sends the card to every row that is ticked "입금확인" but has no "발송 …" status yet
+ * (e.g. rows that failed earlier). Run it from the Apps Script editor (▷ 실행) when the
+ * Sheet menu isn't available. Rows already sent are skipped, so it's safe to run again.
+ */
+function sendPendingCheckedRows() {
+  const sheet = getSheet_();
+  const headers = getHeaders_(sheet);
+  const confirmCol = headers.indexOf(CONFIG.COL_CONFIRM) + 1;
+  const statusCol = headers.indexOf(CONFIG.COL_STATUS) + 1;
+  if (!confirmCol || !statusCol) return notify_('설정 필요', '먼저 setup 을 실행해 주세요.');
+  const last = sheet.getLastRow();
+  let sent = 0;
+  for (let r = 2; r <= last; r++) {
+    const ticked = sheet.getRange(r, confirmCol).getValue() === true;
+    const status = String(sheet.getRange(r, statusCol).getValue() || '');
+    if (ticked && !/발송/.test(status)) { processRow_(sheet, r, true); sent++; }
+  }
+  notify_('발송 처리', '체크됐지만 아직 발송되지 않은 ' + sent + '개 행을 처리했어요. "메일 발송" 열에서 결과를 확인하세요.');
+}
+
 /** Sends a sample card + mail to the signed-in account — for checking the template. */
 function sendPreviewToMe() {
   const me = Session.getActiveUser().getEmail();
@@ -221,7 +242,19 @@ function sendWelcomeMail_(to, name, memberId, validUntil, cardBlob) {
     '</div>';
   const options = { htmlBody: html, attachments: [cardBlob], name: CONFIG.SENDER_NAME };
   if (CONFIG.REPLY_TO) options.replyTo = CONFIG.REPLY_TO;
-  if (CONFIG.FROM_ALIAS && GmailApp.getAliases().indexOf(CONFIG.FROM_ALIAS) !== -1) options.from = CONFIG.FROM_ALIAS;
+  // Try the FROM_ALIAS sender first; if this account isn't allowed to send as it, Gmail
+  // rejects the call and the mail goes from the account itself. (Reading the account's
+  // alias list up front needs the Gmail-settings permission, which Workspace accounts
+  // often can't grant to an unverified script — that caused an approval loop.)
+  const me = Session.getEffectiveUser().getEmail();
+  if (CONFIG.FROM_ALIAS && CONFIG.FROM_ALIAS.toLowerCase() !== String(me).toLowerCase()) {
+    try {
+      GmailApp.sendEmail(to, subject, plain, Object.assign({}, options, { from: CONFIG.FROM_ALIAS }));
+      return;
+    } catch (e) {
+      // not an alias of this account — fall through and send as the account itself
+    }
+  }
   GmailApp.sendEmail(to, subject, plain, options);
 }
 
