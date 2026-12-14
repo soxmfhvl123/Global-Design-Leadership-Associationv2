@@ -336,6 +336,7 @@
             <button class="admin-nav-item" type="button" data-view="partners" onclick="showAdminView('partners')">Partners</button>
             <button class="admin-nav-item" type="button" data-view="team" onclick="showAdminView('team')">Team</button>
             <button class="admin-nav-item" type="button" data-view="manifesto" onclick="showAdminView('manifesto')">Manifesto</button>
+            <button class="admin-nav-item" type="button" data-view="popup" onclick="showAdminView('popup')">Popup</button>
             <button class="admin-nav-item" type="button" data-view="footer" onclick="showAdminView('footer')">Links</button>
             <button class="admin-nav-item" type="button" data-view="publish" onclick="showAdminView('publish')">Publish</button>
           </nav>
@@ -493,6 +494,39 @@
               <label for="sc-footer-linkedin">LinkedIn URL</label>
               <input type="url" id="sc-footer-linkedin" oninput="updateFooterLink('linkedin', this.value)" placeholder="https://www.linkedin.com/..."/>
             </div>
+          </div>
+        </section>
+
+        <!-- ═══ POPUP ═══ -->
+        <section class="admin-view" id="view-popup" data-view="popup">
+          <div class="admin-view-head">
+            <h1>Popup</h1>
+            <p>홈페이지에 들어오면 뜨는 "Join Us" 안내 팝업이에요. 방문자가 닫으면 24시간 동안 다시 안 떠요. 버튼은 Links 메뉴의 가입 신청서(Google Form)로 연결돼요. Publish를 눌러야 반영돼요.</p>
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:16px;">
+              <input type="checkbox" id="pp-enabled" onchange="updatePopupEnabled(this.checked)"/> 홈페이지에 팝업 띄우기
+            </label>
+          </div>
+          <div>
+            <div class="admin-section-head"><h2>English (EN)</h2></div>
+            <div class="row" style="margin-top:12px;">
+              <div class="admin-field"><label for="pp-en-title">Title</label><input type="text" id="pp-en-title" oninput="updatePopupField('en', 'title', this.value)"/></div>
+              <div class="admin-field"><label for="pp-en-button">Button</label><input type="text" id="pp-en-button" oninput="updatePopupField('en', 'button', this.value)"/></div>
+            </div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-en-body">Body (문단 사이는 빈 줄 하나)</label><textarea id="pp-en-body" style="min-height:160px;" oninput="updatePopupField('en', 'body', this.value)"></textarea></div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-en-note">Note (작은 글씨)</label><input type="text" id="pp-en-note" oninput="updatePopupField('en', 'note', this.value)"/></div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-en-signer">Signer (서명 옆 글자, 줄바꿈 가능)</label><textarea id="pp-en-signer" style="min-height:56px;" oninput="updatePopupField('en', 'signer', this.value)"></textarea></div>
+          </div>
+          <div>
+            <div class="admin-section-head"><h2>한국어 (KR)</h2></div>
+            <div class="row" style="margin-top:12px;">
+              <div class="admin-field"><label for="pp-kr-title">Title</label><input type="text" id="pp-kr-title" oninput="updatePopupField('kr', 'title', this.value)"/></div>
+              <div class="admin-field"><label for="pp-kr-button">Button</label><input type="text" id="pp-kr-button" oninput="updatePopupField('kr', 'button', this.value)"/></div>
+            </div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-kr-body">Body (문단 사이는 빈 줄 하나)</label><textarea id="pp-kr-body" style="min-height:160px;" oninput="updatePopupField('kr', 'body', this.value)"></textarea></div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-kr-note">Note (작은 글씨)</label><input type="text" id="pp-kr-note" oninput="updatePopupField('kr', 'note', this.value)"/></div>
+            <div class="admin-field" style="margin-top:12px;"><label for="pp-kr-signer">Signer (서명 옆 글자, 줄바꿈 가능)</label><textarea id="pp-kr-signer" style="min-height:56px;" oninput="updatePopupField('kr', 'signer', this.value)"></textarea></div>
           </div>
         </section>
 
@@ -1075,6 +1109,25 @@
         image: 'assets/uploads/site/feature-2.png'
       }
     ],
+    // Homepage "Join Us" popup (EN/KR). Button opens joinUrl (Links menu) in a new tab.
+    joinPopup: {
+          "enabled": true,
+          "signature": "assets/uploads/site/signature-cathy-lee.png",
+          "en": {
+                "title": "Join Us",
+                "body": "After 20 years of preparation, the Global Design Leadership Association officially launches in December 2026, with our first official meeting in early January 2027.\n\nIt began with a simple dream: to connect Korea’s design community with the world.\n\nWe invite you to help shape the WHY Global Forum, seasonal lectures and year-end networking events as a Founding Member.",
+                "note": "Current students join free of charge. (Food and beverage costs for events are separate.)",
+                "signer": "President,\nCathy Lee",
+                "button": "Start as a Founding Member"
+          },
+          "kr": {
+                "title": "Join Us",
+                "body": "20년의 준비 끝에, 글로벌 디자인 리더십 협회가 2026년 12월 공식 출범하며 2027년 1월 초 첫 공식 모임을 갖습니다.\n\n한국의 디자인 커뮤니티를 세계와 잇겠다는 단순한 꿈에서 시작했습니다.\n\nWHY 글로벌 포럼, 시즌별 강연, 연말 네트워킹 행사를 함께 만들어 갈 창립 회원으로 여러분을 초대합니다.",
+                "note": "재학생은 무료로 가입할 수 있습니다. (행사 식음료 비용은 별도입니다.)",
+                "signer": "회장\n이캐시연주",
+                "button": "창립 회원으로 시작하기"
+          }
+    },
     // Manifesto page content (manifesto.html is rebuilt from this on every Publish).
     manifesto: {
           "title": "Shaping the Future through Global Design Leadership",
@@ -2270,6 +2323,7 @@
       siteContent.manifesto = JSON.parse(JSON.stringify(SEED_SITE_CONTENT.manifesto));
     }
     if (siteContent.joinUrl == null) siteContent.joinUrl = '';
+    if (!siteContent.joinPopup || !siteContent.joinPopup.en) siteContent.joinPopup = JSON.parse(JSON.stringify(SEED_SITE_CONTENT.joinPopup));
     if (!siteContent.membership) siteContent.membership = JSON.parse(JSON.stringify(SEED_SITE_CONTENT.membership));
     if (!Array.isArray(siteContent.features)) {
       siteContent.features = JSON.parse(JSON.stringify(SEED_SITE_CONTENT.features));
@@ -2290,6 +2344,15 @@
     siteContent[field] = value;
   };
   /* ═══════════════════ MANIFESTO (title / lead / principles) ═══════════════════ */
+  window.updatePopupEnabled = function (checked) {
+    ensureSiteContentShape();
+    siteContent.joinPopup.enabled = !!checked;
+  };
+  window.updatePopupField = function (lang, field, value) {
+    ensureSiteContentShape();
+    siteContent.joinPopup[lang] = siteContent.joinPopup[lang] || {};
+    siteContent.joinPopup[lang][field] = value;
+  };
   window.updateManifestoField = function (field, value) {
     ensureSiteContentShape();
     siteContent.manifesto[field] = value;
@@ -2374,6 +2437,10 @@
     document.getElementById('mb-email').value = siteContent.membership.email || '';
     document.getElementById('mf-title').value = siteContent.manifesto.title || '';
     document.getElementById('mf-lead').value = siteContent.manifesto.lead || '';
+    document.getElementById('pp-enabled').checked = !!siteContent.joinPopup.enabled;
+    ['en', 'kr'].forEach((lang) => ['title', 'button', 'body', 'note', 'signer'].forEach((f) => {
+      document.getElementById(`pp-${lang}-${f}`).value = (siteContent.joinPopup[lang] || {})[f] || '';
+    }));
     renderManifestoItems();
     renderFeatureList();
   }
@@ -5039,6 +5106,129 @@
     });
   })();
 <\/script>`;
+
+  // 2026-12 homepage "Join Us" popup. One self-contained block (CSS + markup + JS) between
+  // markers, rebuilt from siteContent.joinPopup on every Publish and placed before </body>.
+  // Shows once the page has loaded; closing it (×, backdrop, Esc, or the button) hides it
+  // for that visitor for 24 hours (localStorage). Opens in EN (as designed); EN/KR toggle.
+  const JOIN_POPUP_CSS = `
+    #gdla-join-popup { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity .25s ease; }
+    #gdla-join-popup[hidden] { display: none; }
+    #gdla-join-popup.is-open { opacity: 1; }
+    #gdla-join-popup .jpop-card { position: relative; width: 100%; max-width: 880px; max-height: calc(100vh - 48px); overflow-y: auto; background: #fff; color: #000; padding: 40px 48px 44px; font-family: "Instrument Sans", Helvetica, Arial, sans-serif; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+    #gdla-join-popup .jpop-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid #000; }
+    #gdla-join-popup .jpop-title { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -1.2px; line-height: 1.1; }
+    #gdla-join-popup .jpop-tools { display: flex; align-items: center; gap: 14px; font-size: 16px; }
+    #gdla-join-popup .jpop-lang { display: flex; align-items: center; gap: 6px; }
+    #gdla-join-popup .jpop-lang button { border: 0; background: none; padding: 2px 0; font: inherit; color: #767676; cursor: pointer; }
+    #gdla-join-popup .jpop-lang button[aria-pressed="true"] { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+    #gdla-join-popup .jpop-close { border: 0; background: none; padding: 4px; font-size: 22px; line-height: 1; color: #000; cursor: pointer; }
+    #gdla-join-popup .jpop-body { padding-top: 24px; }
+    #gdla-join-popup .jpop-body p { margin: 0 0 16px; font-size: 22px; letter-spacing: -0.7px; line-height: 1.4; }
+    #gdla-join-popup .jpop-body .jpop-note { margin: 8px 0 0; font-size: 16px; letter-spacing: -0.3px; color: #333; }
+    #gdla-join-popup .jpop-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; }
+    #gdla-join-popup .jpop-sign { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.3; }
+    #gdla-join-popup .jpop-sign img { display: block; height: 52px; width: auto; }
+    #gdla-join-popup .jpop-cta { display: inline-flex; align-items: center; gap: 8px; padding: 18px 28px; background: #000; color: #fff; font-size: 20px; letter-spacing: -0.5px; text-decoration: none; white-space: nowrap; }
+    #gdla-join-popup .jpop-cta:hover { background: #333; }
+    #gdla-join-popup [data-jpop-lang][hidden] { display: none; }
+    @media (max-width: 768px) {
+      #gdla-join-popup { padding: 12px; align-items: center; }
+      #gdla-join-popup .jpop-card { padding: 24px 20px 24px; max-height: calc(100vh - 24px); }
+      #gdla-join-popup .jpop-head { padding-bottom: 18px; }
+      #gdla-join-popup .jpop-title { font-size: 26px; }
+      #gdla-join-popup .jpop-tools { gap: 16px; }
+      #gdla-join-popup .jpop-lang { gap: 14px; }
+      #gdla-join-popup .jpop-lang .jpop-sep { display: none; }
+      #gdla-join-popup .jpop-body p { font-size: 17px; letter-spacing: -0.4px; line-height: 1.45; margin-bottom: 14px; }
+      #gdla-join-popup .jpop-body .jpop-note { font-size: 14px; }
+      #gdla-join-popup .jpop-foot { flex-direction: column; align-items: stretch; gap: 24px; margin-top: 28px; }
+      #gdla-join-popup .jpop-sign { font-size: 15px; }
+      #gdla-join-popup .jpop-sign img { height: 44px; }
+      #gdla-join-popup .jpop-cta { justify-content: center; font-size: 18px; padding: 18px 20px; white-space: normal; }
+    }
+`;
+  const JOIN_POPUP_JS = `
+  (function () {
+    var root = document.getElementById('gdla-join-popup');
+    if (!root) return;
+    var KEY = 'gdla_join_popup_closed_at', DAY = 24 * 60 * 60 * 1000;
+    try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < DAY) return; } catch (e) {}
+    function setLang(lang) {
+      root.querySelectorAll('[data-jpop-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-jpop-lang') !== lang; });
+      root.querySelectorAll('.jpop-lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
+    }
+    function close() {
+      root.classList.remove('is-open');
+      setTimeout(function () { root.hidden = true; }, 250);
+      document.removeEventListener('keydown', onKey);
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    root.querySelectorAll('.jpop-lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+    root.querySelector('.jpop-close').addEventListener('click', close);
+    root.addEventListener('click', function (e) { if (e.target === root) close(); });
+    root.querySelectorAll('.jpop-cta').forEach(function (a) { a.addEventListener('click', close); });
+    setLang('en');
+    setTimeout(function () {
+      root.hidden = false;
+      requestAnimationFrame(function () { root.classList.add('is-open'); });
+      document.addEventListener('keydown', onKey);
+      var btn = root.querySelector('.jpop-close'); if (btn) btn.focus();
+    }, 600);
+  })();
+`;
+  function buildJoinPopupBlock(site) {
+    const p = (site && site.joinPopup) || SEED_SITE_CONTENT.joinPopup;
+    if (!p || !p.enabled) return '';
+    const url = ((site && site.joinUrl) || '').trim() || 'join.html';
+    const nl2br = (str) => escapeHtml(str || '').replace(/\r?\n/g, '<br/>');
+    const langBlock = (code) => {
+      const t = p[code] || {};
+      const paras = String(t.body || '').split(/\r?\n\s*\r?\n/).map((x) => x.trim()).filter(Boolean)
+        .map((x) => `<p>${nl2br(x)}</p>`).join('\n          ');
+      return `
+      <div data-jpop-lang="${code}"${code === 'en' ? '' : ' hidden'}>
+        <div class="jpop-body">
+          ${paras}${t.note ? `
+          <p class="jpop-note">${nl2br(t.note)}</p>` : ''}
+        </div>
+        <div class="jpop-foot">
+          <div class="jpop-sign">
+            <span>${nl2br(t.signer)}</span>${p.signature ? `
+            <img src="${p.signature}" alt="Signature" decoding="async"/>` : ''}
+          </div>
+          <a class="jpop-cta" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(t.button || '')} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>`;
+    };
+    const titleEn = escapeHtml((p.en && p.en.title) || 'Join Us');
+    return `<!-- ═══ JOIN POPUP START ═══ -->
+<div id="gdla-join-popup" role="dialog" aria-modal="true" aria-labelledby="gdla-join-popup-title" hidden>
+  <style>${JOIN_POPUP_CSS}  </style>
+  <div class="jpop-card">
+    <div class="jpop-head">
+      <h2 class="jpop-title" id="gdla-join-popup-title">${titleEn}</h2>
+      <div class="jpop-tools">
+        <div class="jpop-lang" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button><span class="jpop-sep" aria-hidden="true">|</span><button type="button" data-set-lang="kr" aria-pressed="false">KR</button>
+        </div>
+        <button type="button" class="jpop-close" aria-label="Close">×</button>
+      </div>
+    </div>${langBlock('en')}${langBlock('kr')}
+  </div>
+</div>
+<script data-join-popup-v1="1">${JOIN_POPUP_JS}<\/script>
+<!-- ═══ JOIN POPUP END ═══ -->`;
+  }
+  function reinjectJoinPopup(html, site) {
+    let out = html.replace(/\s*<!-- ═══ JOIN POPUP START ═══ -->[\s\S]*?<!-- ═══ JOIN POPUP END ═══ -->\s*/, '\n');
+    const block = buildJoinPopupBlock(site);
+    if (block) out = out.replace('</body>', block + '\n</body>');
+    return out;
+  }
   function reinjectScrollFxJs(html) {
     let out = html.replace(
       /\s*<script data-scroll-fx-v1="1">[\s\S]*?<\/script>\s*/,
@@ -5467,6 +5657,7 @@ ${rows}${buildListSeeMoreHtml(list.length, 'news')}
     out = reinjectHeroIntro(out, siteContent, heroSlides || SEED_HERO);
     out = reinjectIntroFeaturesCss(out);
     out = reinjectScrollFxJs(out);
+    out = reinjectJoinPopup(out, siteContent);
     out = reinjectMarqueeSeamCss(out);
     out = reinjectListTextFixCss(out);
     // The static partners photo (whichever filename it currently points at — the very

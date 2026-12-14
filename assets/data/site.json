@@ -74,5 +74,23 @@
     "bankHolder": "글로벌디자인리더십 협회",
     "secretaryName": "",
     "email": "membership@globaldesignleadership.org"
+  },
+  "joinPopup": {
+    "enabled": true,
+    "signature": "assets/uploads/site/signature-cathy-lee.png",
+    "en": {
+      "title": "Join Us",
+      "body": "After 20 years of preparation, the Global Design Leadership Association officially launches in December 2026, with our first official meeting in early January 2027.\n\nIt began with a simple dream: to connect Korea’s design community with the world.\n\nWe invite you to help shape the WHY Global Forum, seasonal lectures and year-end networking events as a Founding Member.",
+      "note": "Current students join free of charge. (Food and beverage costs for events are separate.)",
+      "signer": "President,\nCathy Lee",
+      "button": "Start as a Founding Member"
+    },
+    "kr": {
+      "title": "Join Us",
+      "body": "20년의 준비 끝에, 글로벌 디자인 리더십 협회가 2026년 12월 공식 출범하며 2027년 1월 초 첫 공식 모임을 갖습니다.\n\n한국의 디자인 커뮤니티를 세계와 잇겠다는 단순한 꿈에서 시작했습니다.\n\nWHY 글로벌 포럼, 시즌별 강연, 연말 네트워킹 행사를 함께 만들어 갈 창립 회원으로 여러분을 초대합니다.",
+      "note": "재학생은 무료로 가입할 수 있습니다. (행사 식음료 비용은 별도입니다.)",
+      "signer": "회장\n이캐시연주",
+      "button": "창립 회원으로 시작하기"
+    }
   }
 }
