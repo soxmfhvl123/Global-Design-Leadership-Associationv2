@@ -5109,7 +5109,7 @@
 
   // 2026-12 homepage "Join Us" popup. One self-contained block (CSS + markup + JS) between
   // markers, rebuilt from siteContent.joinPopup on every Publish and placed before </body>.
-  // Shows every time the homepage loads; closes with ×, backdrop, Esc or the button.
+  // Shows every time the homepage loads; closes with ×, Esc or the button (not by clicking outside).
   // Opens in EN (as designed); EN/KR toggle.
   const JOIN_POPUP_CSS = `
     #gdla-join-popup { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity .25s ease; }
@@ -5166,7 +5166,6 @@
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
     });
     root.querySelector('.jpop-close').addEventListener('click', close);
-    root.addEventListener('click', function (e) { if (e.target === root) close(); });
     root.querySelectorAll('.jpop-cta').forEach(function (a) { a.addEventListener('click', close); });
     setLang('en');
     setTimeout(function () {

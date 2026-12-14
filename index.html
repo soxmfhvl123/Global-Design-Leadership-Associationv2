@@ -1999,7 +1999,6 @@ FRAME 2026 at Nurimaru APEC House in Busan.</p>
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
     });
     root.querySelector('.jpop-close').addEventListener('click', close);
-    root.addEventListener('click', function (e) { if (e.target === root) close(); });
     root.querySelectorAll('.jpop-cta').forEach(function (a) { a.addEventListener('click', close); });
     setLang('en');
     setTimeout(function () {
