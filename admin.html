@@ -5109,8 +5109,8 @@
 
   // 2026-12 homepage "Join Us" popup. One self-contained block (CSS + markup + JS) between
   // markers, rebuilt from siteContent.joinPopup on every Publish and placed before </body>.
-  // Shows once the page has loaded; closing it (×, backdrop, Esc, or the button) hides it
-  // for that visitor for 24 hours (localStorage). Opens in EN (as designed); EN/KR toggle.
+  // Shows every time the homepage loads; closes with ×, backdrop, Esc or the button.
+  // Opens in EN (as designed); EN/KR toggle.
   const JOIN_POPUP_CSS = `
     #gdla-join-popup { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity .25s ease; }
     #gdla-join-popup[hidden] { display: none; }
@@ -5152,8 +5152,6 @@
   (function () {
     var root = document.getElementById('gdla-join-popup');
     if (!root) return;
-    var KEY = 'gdla_join_popup_closed_at', DAY = 24 * 60 * 60 * 1000;
-    try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < DAY) return; } catch (e) {}
     function setLang(lang) {
       root.querySelectorAll('[data-jpop-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-jpop-lang') !== lang; });
       root.querySelectorAll('.jpop-lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
@@ -5162,7 +5160,6 @@
       root.classList.remove('is-open');
       setTimeout(function () { root.hidden = true; }, 250);
       document.removeEventListener('keydown', onKey);
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     }
     function onKey(e) { if (e.key === 'Escape') close(); }
     root.querySelectorAll('.jpop-lang button').forEach(function (b) {

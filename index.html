@@ -1985,8 +1985,6 @@ FRAME 2026 at Nurimaru APEC House in Busan.</p>
   (function () {
     var root = document.getElementById('gdla-join-popup');
     if (!root) return;
-    var KEY = 'gdla_join_popup_closed_at', DAY = 24 * 60 * 60 * 1000;
-    try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < DAY) return; } catch (e) {}
     function setLang(lang) {
       root.querySelectorAll('[data-jpop-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-jpop-lang') !== lang; });
       root.querySelectorAll('.jpop-lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
@@ -1995,7 +1993,6 @@ FRAME 2026 at Nurimaru APEC House in Busan.</p>
       root.classList.remove('is-open');
       setTimeout(function () { root.hidden = true; }, 250);
       document.removeEventListener('keydown', onKey);
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     }
     function onKey(e) { if (e.key === 'Escape') close(); }
     root.querySelectorAll('.jpop-lang button').forEach(function (b) {
