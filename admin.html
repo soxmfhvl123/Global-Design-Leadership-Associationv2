@@ -367,7 +367,7 @@
             <p class="hint">체크를 끄면 방문자용 메뉴/홈페이지에서만 사라져요. About·Article·Contact 페이지, Thesis 목록과 내용은 전혀 삭제되지 않고 그대로 남아있으니, 나중에 다시 체크하면 즉시 원래대로 돌아와요. 변경 후 Publish를 눌러야 실제 사이트에 반영돼요.</p>
             <div style="display:flex; gap:24px; flex-wrap:wrap;">
               <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                <input type="checkbox" id="nav-visibility-about" onchange="updateNavVisibility('about', this.checked)"/> About 메뉴 표시
+                <input type="checkbox" id="nav-visibility-about" onchange="updateNavVisibility('about', this.checked)"/> About Us 메뉴 표시
               </label>
               <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
                 <input type="checkbox" id="nav-visibility-article" onchange="updateNavVisibility('article', this.checked)"/> Article 메뉴 표시
@@ -1489,7 +1489,7 @@
     const contactHref = prefix ? `${prefix}index.html#contact` : '#contact';
     const nav = currentNavVisibility();
     const manifestoHtml = `<div class="link-wrapper"><a class="link-2" href="${prefix}manifesto.html">Manifesto</a></div>\n        `;
-    const aboutHtml = nav.about ? `<div class="link-wrapper"><a class="link-2" href="${prefix}about.html">About</a></div>\n        ` : '';
+    const aboutHtml = nav.about ? `<div class="link-wrapper"><a class="link-2" href="${prefix}about.html">About Us</a></div>\n        ` : '';
     const articleHtml = nav.article ? `<div class="link-wrapper"><a class="link-2" href="${prefix}works.html">Works</a></div>\n        ` : '';
     const contactHtml = nav.contact ? `<div class="link-wrapper"><a class="link-2" href="${contactHref}">Contact</a></div>\n        ` : '';
     return `${manifestoHtml}${aboutHtml}<div class="link-wrapper nav-has-dropdown">
@@ -1507,7 +1507,7 @@
     const contactHref = prefix ? `${prefix}index.html#contact` : '#contact';
     const nav = currentNavVisibility();
     const manifestoHtml = `<a href="${prefix}manifesto.html">Manifesto</a>\n      `;
-    const aboutHtml = nav.about ? `<a href="${prefix}about.html">About</a>\n      ` : '';
+    const aboutHtml = nav.about ? `<a href="${prefix}about.html">About Us</a>\n      ` : '';
     const articleHtml = nav.article ? `<a href="${prefix}works.html">Works</a>\n      ` : '';
     const contactHtml = nav.contact ? `<a href="${contactHref}">Contact</a>\n      ` : '';
     return `${manifestoHtml}${aboutHtml}<div class="nav-has-dropdown">
@@ -1526,7 +1526,7 @@
     const contactHref = prefix ? `${prefix}index.html#contact` : '#contact';
     const nav = currentNavVisibility();
     const manifestoHtml = `<a href="${prefix}manifesto.html" onclick="closeMobileNav()">Manifesto</a>\n    `;
-    const aboutHtml = nav.about ? `<a href="${prefix}about.html" onclick="closeMobileNav()">About</a>\n    ` : '';
+    const aboutHtml = nav.about ? `<a href="${prefix}about.html" onclick="closeMobileNav()">About Us</a>\n    ` : '';
     const articleHtml = nav.article ? `<a href="${prefix}works.html" onclick="closeMobileNav()">Works</a>\n    ` : '';
     const contactHtml = nav.contact ? `<a href="${contactHref}" onclick="closeMobileNav()">Contact</a>\n    ` : '';
     return `${manifestoHtml}${aboutHtml}<details class="mobile-forum">

@@ -1353,6 +1353,17 @@
       .manifesto-body { font-size: 17px; letter-spacing: -0.4px; }
     }
     /* ═══ MANIFESTO PAGE CSS END ═══ */
+/* ═══ FOOTER MEMBERSHIP CSS START ═══ */
+    .membership-contain { display: flex; flex-direction: column; width: auto; min-width: 260px; align-items: flex-start; gap: 62px; position: relative; }
+    .membership-contain a { color: inherit; }
+    @media (min-width: 769px) {
+      .footer-content { max-width: none; }
+      .footer-text { width: auto; max-width: none; flex: 0 1 auto; justify-content: flex-start; gap: 60px; }
+    }
+    @media (max-width: 768px) {
+      .membership-contain { width: 100%; gap: 30px; }
+    }
+    /* ═══ FOOTER MEMBERSHIP CSS END ═══ */
 
     /* ═══ FORUM DROPDOWN CSS START ═══ */
     .nav-has-dropdown { position: relative; }
@@ -1374,19 +1385,6 @@
     .mobile-forum-list .forum-dropdown-item { font-size: 18px; }
     /* ═══ FORUM DROPDOWN CSS END ═══ */
 
-  
-    /* ═══ FOOTER MEMBERSHIP CSS START ═══ */
-    .membership-contain { display: flex; flex-direction: column; width: auto; min-width: 260px; align-items: flex-start; gap: 62px; position: relative; }
-    .membership-contain a { color: inherit; }
-    @media (min-width: 769px) {
-      .footer-content { max-width: none; }
-      .footer-text { width: auto; max-width: none; flex: 0 1 auto; justify-content: flex-start; gap: 60px; }
-    }
-    @media (max-width: 768px) {
-      .membership-contain { width: 100%; gap: 30px; }
-    }
-    /* ═══ FOOTER MEMBERSHIP CSS END ═══ */
-
   </style>
 </head>
 <body>
@@ -1405,6 +1403,7 @@
     <nav class="links-contain" aria-label="Primary">
       <div class="text-links">
         <div class="link-wrapper"><a class="link-2" href="manifesto.html">Manifesto</a></div>
+        <div class="link-wrapper"><a class="link-2" href="about.html">About Us</a></div>
         <div class="link-wrapper nav-has-dropdown">
           <a class="link-2" href="#" aria-haspopup="true">Forum</a>
           <div class="forum-dropdown">
@@ -1426,6 +1425,7 @@
   <!-- Mobile nav overlay -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <a href="manifesto.html" onclick="closeMobileNav()">Manifesto</a>
+    <a href="about.html" onclick="closeMobileNav()">About Us</a>
     <details class="mobile-forum">
       <summary>Forum</summary>
       <div class="mobile-forum-list"><a class="forum-dropdown-item" href="http://whyglobalforum.com/2025/" target="_blank" rel="noopener">Why2025 <span aria-hidden="true">↗</span></a>

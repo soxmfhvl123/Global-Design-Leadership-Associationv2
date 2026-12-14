@@ -28,7 +28,7 @@
     "Career & Impact"
   ],
   "navVisibility": {
-    "about": false,
+    "about": true,
     "article": true,
     "contact": false
   },
